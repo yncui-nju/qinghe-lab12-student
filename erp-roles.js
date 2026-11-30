@@ -1,0 +1,1 @@
+(function(root){root.ERPRoles={avatar:(role,label)=>'<span class="erp-avatar '+role+'" role="img" aria-label="'+label+'"></span>'};})(window);

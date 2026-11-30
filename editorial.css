@@ -1,0 +1,68 @@
+/* Editorial lab handbook: shared across both editions and languages. */
+:root{--paper:#faf8f2;--ink:#262521;--blue:#082c89;--rule:#c9c5ba;--wash:#eef0f8;--muted:#67645e;background:var(--paper);color:var(--ink)}
+html body{background:var(--paper);color:var(--ink);font:17px/1.8 'Segoe UI','Microsoft YaHei',sans-serif}
+html body h1,html body h2,html body h3,html body .home h1{font-family:Georgia,'Noto Serif CJK SC','Source Han Serif SC','Songti SC','SimSun',serif;color:var(--ink);letter-spacing:.015em;line-height:1.4}
+html body h1,html[lang=en] body h1{font-size:clamp(32px,3.5vw,48px);font-weight:700;margin:12px 0 24px}
+html body h2{font-size:27px;margin:0 0 20px}html body h3{font-size:22px}
+html body a{color:var(--blue);text-underline-offset:5px}html body p{line-height:1.9}
+html body>header,html body #workflow>header{background:var(--paper);color:var(--ink);border-bottom:1px solid #5f5b53;padding:23px 4%;gap:18px;flex-wrap:wrap}
+html body header small,html body .muted,html body .lead,html body .course-meta{color:var(--muted)}
+html body header a{color:var(--blue)!important}html body .design-steps span{background:transparent;border-radius:0;border-bottom:1px solid var(--rule);color:var(--muted)}
+html body main{max-width:1280px;margin-inline:auto;padding:36px 40px 70px}
+html body main>nav{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:8px 0;gap:12px;margin:30px 0}
+html body button,html body .button{border-radius:1px;box-shadow:none;background:var(--blue);color:white;border:1px solid var(--blue);padding:11px 21px;font-weight:600;line-height:1.5;white-space:normal}
+html body button.secondary,html body .button.secondary{background:transparent;color:var(--blue);border-color:var(--rule)}
+html body main>nav button{padding:12px 20px;color:var(--muted)!important;background:transparent!important;border:0}
+html body main>nav button[aria-current=step]{background:var(--blue)!important;color:white!important;border:0}
+html body button:focus-visible,html body a:focus-visible,html body input:focus,html body select:focus,html body textarea:focus{outline:3px solid #abbded;outline-offset:3px}
+html body input,html body select,html body textarea{border-radius:1px;border:1px solid #8b887f;background:#fffefb;color:var(--ink);font-size:17px;padding:12px;max-width:100%}
+html body input[type=checkbox],html body input[type=radio]{accent-color:var(--blue);padding:0}
+html body .card,html body .panel,html body .result{background:transparent;border:0;border-top:1px solid var(--rule);border-radius:0;box-shadow:none;padding:28px 0;margin:22px 0}
+html body th{background:#f0eee6;color:var(--ink);font-weight:600}html body td,html body th{border-color:var(--rule);padding:14px 16px}
+html body .notice,html body .callout,html body .intro-position,html body .intro-design-link{background:var(--wash);color:var(--ink);border:0;border-left:3px solid var(--blue);border-radius:0;padding:18px 22px}
+html body .feedback,html body .warning,html body .error{border-radius:0}html body .bad,html body .qa-mismatch{background:#fff0ed;border-left:4px solid #b13c31;color:#8e2720}
+html body .intro-guide{background:transparent;border:0;border-bottom:1px solid var(--rule);border-radius:0;gap:28px;padding:16px 0 0}
+html body .intro-guide-copy>strong{color:var(--blue);font-size:16px}html body .intro-guide-copy>p{color:var(--ink);font-size:19px;line-height:1.9}
+html body .intro-guide>img{width:150px;height:166px;filter:saturate(.65)}
+html body .intro-stages{gap:0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+html body .intro-stages li{border:0;border-right:1px solid var(--rule);border-radius:0;background:transparent;padding:18px 16px;box-shadow:none}
+html body .intro-stages li.active{background:var(--blue);color:white;border:0;box-shadow:none}html body .intro-stages .stage-number{background:transparent;color:inherit;font-family:Georgia,serif;font-size:30px;border-radius:0}
+html body .intro-stages li.complete{background:#eef2ec;color:#356044}
+html body .intro-context,html body .intro-inputs{background:#fffdf8;border:1px solid var(--rule);border-radius:0;padding:24px}
+html body .intro-facts strong{color:var(--blue);font:36px/1.5 Georgia,serif}
+html body .erp-role-heading{border-bottom:1px solid var(--rule);padding-bottom:18px;margin-bottom:24px}
+html body .erp-avatar,html body .role-choice,html body .erp-role-picker button{border-radius:1px}
+html body .role-choice,html body .erp-role-picker button{background:#fffdf8;color:var(--ink);border:1px solid var(--rule)}
+html body .role-choice.selected,html body .erp-role-picker button[aria-pressed=true]{background:var(--wash);border:2px solid var(--blue);box-shadow:none}
+html body #canvas.canvas,html body .workflow-canvas{border-radius:0;background-color:#f5f2e9;border-color:var(--rule)}
+html body .canvas-node{border-radius:2px;box-shadow:none;background:#fffefa;border-color:var(--rule)}
+html body .canvas-node h3{font-family:'Segoe UI','Microsoft YaHei',sans-serif;font-size:20px}
+html body .node-title,html body .editor-heading{background:transparent;color:var(--ink);border-bottom:1px solid var(--rule)}
+html body .canvas-condition,html body .route-box,html body #operationHelp,html body .decision-condition{background:var(--wash);border-radius:0;color:var(--ink)}
+html body .work-layout{max-width:1520px;grid-template-columns:220px minmax(0,1fr)}html body .work-side{background:transparent;border-right:1px solid var(--rule);padding:28px 20px}
+html body .work-main{min-width:0;width:100%;padding:36px}html body .work-side button{border-radius:0}html body .work-side .secondary{background:transparent}
+html body .layout{max-width:1440px;grid-template-columns:230px minmax(0,1fr)}html body .layout>aside{background:transparent;border-color:var(--rule)}
+html body .nav button.active{background:var(--blue);color:white}html body .identity{border-color:var(--rule)}
+html body .editor-dialog,html body dialog{background:var(--paper);color:var(--ink);border:1px solid #77746b;border-radius:2px;box-shadow:0 24px 70px #25221e33}
+html body .editor-dialog .card{padding:24px;border:0}html body .editor-dialog h2{font-size:30px}
+html body .learner-gate{background:var(--paper)}html body .learner-panel{background:#fffdf8;color:var(--ink);border-radius:0;border:1px solid var(--rule);border-top:5px solid var(--blue);box-shadow:none}
+html body .lesson-toolbar{background:var(--paper);border-color:var(--rule);top:var(--language-bar-height,56px)}html body .lesson-toolbar button{border-radius:0;background:transparent;color:var(--blue)}
+html body .language-bar{background:var(--paper)!important;border-color:var(--rule)!important;box-shadow:none!important;color:var(--ink)!important}
+html body .language-bar a{border-radius:0!important;background:transparent!important;color:var(--blue)!important;border-color:transparent!important}
+html body .language-bar a[aria-current=true]{background:var(--blue)!important;color:#fff!important}
+html body .home{max-width:1100px}html body .home .entry{border:0;border-top:1px solid var(--rule);border-radius:0;background:transparent;padding:28px 12px}
+html body .home .entry.primary{background:var(--blue);color:white;padding:28px}html body .home .entry strong{font-family:Georgia,'SimSun',serif;font-size:28px}
+html body .intro-grid{padding:25px 0 38px;border-bottom:1px solid #666157;margin-bottom:30px}
+html body .intro-grid h1{font-size:clamp(36px,4vw,56px)}html body .intro-grid .identity{border:0;border-left:1px solid var(--rule);padding:24px}
+html body .course{padding:30px 28px 34px 0;border:0;border-top:1px solid var(--rule);position:relative}
+html body .course-number{color:var(--blue);font-size:16px;font-weight:600}html body .course h2{font-size:32px;margin:14px 0 20px}
+html body .course .actions{border-top:1px solid var(--rule);padding-top:22px;display:flex;align-items:center;flex-wrap:wrap;gap:20px}
+html body .course:before{content:'01';display:block;font:64px/1.2 Georgia,serif;color:var(--blue);margin-bottom:18px}html body .course:nth-child(2):before{content:'02'}
+html body footer{background:transparent;color:var(--muted);border-top:1px solid var(--rule);padding:24px 4%}
+html body .erp-decision,html body .erp-action,html body #runMap{border-radius:0;box-shadow:none}html body .erp-mini{border-radius:1px}
+html body .erp-decision{background:transparent;border:0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:24px 0}html body .erp-decision-facts{gap:0}html body .erp-decision-facts>div{background:transparent;border:0;border-bottom:1px solid var(--rule);padding:20px}html body .erp-decision-facts>div+div{border-left:1px solid var(--rule)}html body .erp-decision-facts strong{font:42px/1.5 Georgia,serif;color:var(--blue)}html body .erp-decision-result{border-radius:0}
+html body .qa-tabs button[aria-pressed=true]{background:var(--blue);box-shadow:0 3px 0 #9caacb}html body .stockline{background:var(--wash);color:var(--ink)}
+@media(min-width:1000px){html body .intro-task{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 38px}html body .intro-task>.intro-role,html body .intro-task>.intro-guide,html body .intro-task>.intro-controls,html body .intro-task>.feedback,html body .intro-task>h2,html body .intro-task>h3{grid-column:1/-1}}
+@media(max-width:900px){html body .work-layout,html body .layout{grid-template-columns:1fr}html body .work-side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--rule)}html body main,html body .work-main{padding:24px 20px}html body .intro-grid{grid-template-columns:1fr}html body .intro-grid .identity{border-left:0}html body .intro-stages{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){html body main,html body .work-main{padding:22px 14px}html body .grid{grid-template-columns:1fr}html body .intro-guide{gap:14px}html body .intro-guide>img{width:78px;height:110px}html body .intro-guide-copy>p{font-size:17px}html body .intro-inputs,html body .intro-context{padding:16px}html body main>nav button{padding:10px 12px}html body .course:before{font-size:48px}html body .intro-stages li{padding:12px 9px}}
+@media print{html body{background:white}html body .work-side{display:none}html body .work-layout{display:block}}
