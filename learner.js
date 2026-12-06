@@ -1,7 +1,7 @@
 (function(){
 'use strict';
 const en=document.documentElement.lang==='en',file=(location.pathname.split('/').pop()||'index.html').replace(/\.html$/,'');
-const lab=['lab01','intro','workflow','workflow-challenge'].includes(file)?'workflow':['erp','crm','scm'].includes(file)?file:null;
+const lab=['lab01','intro','workflow','workflow-challenge'].includes(file)?'workflow':['crm-studio','crm-flow'].includes(file)?'crm':['erp','crm','scm'].includes(file)?file:null;
 const demo=false;
 let profile=null;try{profile=JSON.parse(localStorage.getItem('qinghe-learner-v1'));}catch{}
 function valid(p){return !!p&&typeof p.englishName==='string'&&/^[A-Za-z][A-Za-z .'-]*$/.test(p.englishName.trim())&&p.englishName.trim().length>=2&&p.englishName.length<=80&&typeof p.studentId==='string'&&/^[A-Za-z0-9][A-Za-z0-9._-]{0,39}$/.test(p.studentId);}

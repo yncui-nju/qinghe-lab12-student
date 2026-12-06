@@ -1,0 +1,20 @@
+(function(root){'use strict';
+const blank=()=>({version:1,view:'build',modules:[],rules:{newOwner:'',identity:'',changes:'',issueOwner:'',share:false},role:'sales',scenario:0,run:null});
+const scenarios=[{company:'远行科技',en:'Farway Technology',contact:'李经理',contactEn:'Manager Li',id:'FAR-01',qty:10,next:12,budget:8000},{company:'海岸设计',en:'Coast Design',contact:'周经理',contactEn:'Manager Zhou',id:'CST-02',qty:6,next:8,budget:4800}];
+function start(s){s.role='sales';s.dateDraft='';s.run={step:-1,customers:[],messages:[],tasks:[],quote:null,sharedQuote:null,events:[],reply:false,service:false,follow:null,closed:false};s.view='run';}
+function deliver(s){const r=s.run,c=scenarios[s.scenario];if(!r||r.step>=3)return;const i=++r.step;r.events=[];
+ const channel=['website','chat','email','chat'][i];r.messages.push({id:r.messages.length+1,channel,kind:['enquiry','change','quoteQuestion','service'][i],customer:c.id,linked:false});
+ let customer=r.customers.find(x=>x.external===c.id);
+ if(i===0){if(s.modules.includes('customer')){customer={external:c.id,qty:c.qty,budget:c.budget,history:['enquiry']};r.customers.push(customer);r.messages.at(-1).linked=true;r.events.push('created');}if(s.modules.includes('tasks')&&s.rules.newOwner){r.tasks.push({id:1,owner:s.rules.newOwner,type:'quote',done:false});r.events.push('assigned');}}
+ else {if(customer&&s.rules.identity==='verified'){r.messages.at(-1).linked=true;customer.history.push(r.messages.at(-1).kind);r.events.push('linked');}else if(s.modules.includes('customer')){customer={external:c.id+'-duplicate-'+i,qty:i===1?c.next:c.qty,budget:null,history:[r.messages.at(-1).kind]};r.customers.push(customer);r.events.push('duplicate');}
+  if(i===1&&customer){if(s.rules.changes==='patch'){customer.qty=c.next;r.events.push('updated');}else if(s.rules.changes==='replace'){customer.qty=c.next;customer.budget=null;r.events.push('cleared');}else r.events.push('stale');if(s.modules.includes('tasks')){const task=r.tasks.find(x=>x.type==='quote');if(task){task.changed=true;task.done=false;r.events.push('notified');}}}
+  if(i===2&&s.modules.includes('tasks'))r.tasks.push({id:2,owner:'support',type:'reply',done:false});
+  if(i===3&&s.modules.includes('tasks')&&s.rules.issueOwner){r.tasks.push({id:3,owner:s.rules.issueOwner,type:'service',done:false});r.events.push('serviceAssigned');}
+ }
+}
+function quote(s,date){const r=s.run,c=scenarios[s.scenario],customer=r.customers.find(x=>x.external===c.id);if(!customer)throw Error('customer');if(s.role!=='sales'||!r.tasks.some(x=>x.owner==='sales'&&x.type==='quote'))throw Error('sales');if(!s.modules.includes('follow'))throw Error('follow');if(!/^2026-12-(0[6-9]|1[0-9])$/.test(date))throw Error('date');r.quote={qty:customer.qty,amount:customer.qty*800};r.follow={date,purpose:'budget',owner:'sales'};r.tasks.find(x=>x.type==='quote').done=true;r.sharedQuote=s.rules.share?{...r.quote}:null;r.events=['quoted',s.rules.share?'published':'private'];}
+function reply(s){const r=s.run;if(s.role!=='support')throw Error('support');if(!r.sharedQuote)throw Error('visibility');r.reply=true;const task=r.tasks.find(x=>x.type==='reply');if(task)task.done=true;r.events=['replied'];}
+function service(s){const r=s.run;if(s.role!=='support'||!r.tasks.some(x=>x.type==='service'&&x.owner==='support'))throw Error('support');r.service=true;r.tasks.find(x=>x.type==='service').done=true;r.events=['serviceRecorded'];}
+function checks(s){const r=s.run,c=scenarios[s.scenario];if(!r)return [];return [{id:'customer',ok:s.modules.includes('inbox')&&r.customers.length===1&&r.messages.every(x=>x.linked)},{id:'need',ok:r.customers[0]?.qty===c.next&&r.customers[0]?.budget===c.budget},{id:'sales',ok:r.quote?.qty===c.next&&!!r.follow},{id:'shared',ok:r.reply&&r.sharedQuote?.qty===c.next},{id:'service',ok:r.service&&r.tasks.some(x=>x.type==='service'&&x.owner==='support')}];}
+const api={blank,scenarios,start,deliver,quote,reply,service,checks};root.CRMStudio=api;if(typeof module!=='undefined')module.exports=api;
+})(typeof window==='undefined'?globalThis:window);
