@@ -66,3 +66,5 @@ html body .qa-tabs button[aria-pressed=true]{background:var(--blue);box-shadow:0
 @media(max-width:900px){html body .work-layout,html body .layout{grid-template-columns:1fr}html body .work-side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--rule)}html body main,html body .work-main{padding:24px 20px}html body .intro-grid{grid-template-columns:1fr}html body .intro-grid .identity{border-left:0}html body .intro-stages{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){html body main,html body .work-main{padding:22px 14px}html body .grid{grid-template-columns:1fr}html body .intro-guide{gap:14px}html body .intro-guide>img{width:78px;height:110px}html body .intro-guide-copy>p{font-size:17px}html body .intro-inputs,html body .intro-context{padding:16px}html body main>nav button{padding:10px 12px}html body .course:before{font-size:48px}html body .intro-stages li{padding:12px 9px}}
 @media print{html body{background:white}html body .work-side{display:none}html body .work-layout{display:block}}
+
+html body .course:nth-child(3):before{content:'03'}html body .course:nth-child(4):before{content:'04'}
